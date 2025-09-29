@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Web Baca Buku</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body>
+    <div class="login-box">
+        <h1>Login</h1>
+
+        {% if error %}
+            <div class="error">
+                ⚠️ {{ error }}
+            </div>
+        {% endif %}
+
+        <form method="POST" novalidate>
+            <label for="username">Username</label>
+            <input 
+                type="text" 
+                id="username" 
+                name="username" 
+                placeholder="Masukkan Username" 
+                autocomplete="username"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input 
+                type="password" 
+                id="password" 
+                name="password" 
+                placeholder="Masukkan Password" 
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit">🚀 Login</button>
+        </form>
+
+        <p class="register-hint">
+            Belum punya akun? <a href="/register">Daftar di sini</a>
+        </p>
+    </div>
+</body>
+</html>

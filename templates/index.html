@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Halaman Utama - Baca Buku</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>📚 Web Baca Buku</h1>
+        <p>Selamat datang, Mufarz Family!</p>
+
+        <!-- Tombol hamburger (hanya muncul di mobile) -->
+        <div class="hamburger" onclick="toggleMenu()">☰</div>
+
+        <!-- Menu Navigasi -->
+        <nav id="navMenu">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="#">Kategori</a>
+            <a href="{{ url_for('login') }}">Logout</a>
+            <a href="#">Tentang</a>
+        </nav>
+    </header>
+
+    <!-- Buku Section -->
+    <section class="book-section">
+        <div class="book-card">
+            <img src="{{ url_for('static', filename='image/Nomor 1.jpeg') }}" alt="Buku">
+            <h2>Ending Maker</h2>
+            <p>Penulis: Nama Penulis</p>
+            <button>Baca Sekarang</button>
+        </div>
+    </section>
+
+    <!-- Script Toggle Menu -->
+    <script>
+        function toggleMenu() {
+            document.getElementById("navMenu").classList.toggle("hidden");
+        }
+    </script>
+</body>
+</html>
